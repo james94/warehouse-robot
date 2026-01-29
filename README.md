@@ -27,6 +27,33 @@ Each robot is formed by a base capable of moving thanks to a set of wheels. This
 
 In the following sections, we explain a summary of the different features of the robot, **but more information can be seen in the different pages of the repository [wiki](https://github.com/abel-gr/warehouse-robot/wiki)**.
 
+# Unity Quick Start
+
+Clone this repo and then launch the Unity3D warehouse robot swarm simulation from Unity Hub:
+
+~~~bash
+# Linux WSL2 on Windows
+cd /mnt/c
+
+mkdir src
+
+git clone --recursive git@github.com:james94/warehouse-robot.git
+
+# Pass the following path to Unity Hub:
+"/mnt/c/src/warehouse-robot/Simulation/Unity/Warehouse simulation"
+~~~
+
+Here you can see we have successfully launched the warehouse robot swarm scene in Unity3D version **2018.3.8f1**.
+
+![robot_to_shelves_boxes_view](./imgs/robot_to_shelves_boxes_view.png)
+
+- **Figure 1**: View of Mobile Cart Robot Arms Swarm and Shelves with Boxes
+
+![drop_zone_view_warehouse](./imgs/drop_zone_view_warehouse.png)
+
+- **Figure 2**: View of Drop Zone Warehouse Robot Swarm
+
+
 # Unity Simulation [📖](https://github.com/abel-gr/warehouse-robot/wiki/Unity-simulation)
 
 The Unity simulation consists of multiple robots that work collaboratively to collect boxes from a warehouse and transport them to the unloading area. To efficiently collect the boxes, scripts have been implemented that allow the robots to be controlled as a swarm to assign to each task the optimal robot depending on some metrics and a training system that modifies the weights of the formula of assignment to get the optimal results. In addition, each robot is completely autonomous and has functions for calculating and following optimal routes, detection, and prevention of collisions, and **many more functionalities that can be read in the [section of the wiki dedicated exclusively to Unity](https://github.com/abel-gr/warehouse-robot/wiki/Unity-simulation)**. 

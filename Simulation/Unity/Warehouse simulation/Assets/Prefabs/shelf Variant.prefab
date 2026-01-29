@@ -564,6 +564,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: shelf Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 100004, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -620,14 +632,6 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.5
       objectReference: {fileID: 0}
-    - target: {fileID: 400002, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 400002, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -88.5
-      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
       propertyPath: m_LocalPosition.x
       value: 60
@@ -637,6 +641,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -88.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 400002, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 400002, guid: 54711152bcacdf744babd6f22a7a3993, type: 3}
       propertyPath: m_LocalPosition.y
       value: -88.5
       objectReference: {fileID: 0}
@@ -729,6 +741,11 @@ PrefabInstance:
     - target: {fileID: 7613399618350769069, guid: 7957118cbaaaebd48be4db7f0b480997,
         type: 3}
       propertyPath: directionZ
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139111412690789529, guid: 7957118cbaaaebd48be4db7f0b480997,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
