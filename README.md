@@ -43,7 +43,7 @@ git clone --recursive git@github.com:james94/warehouse-robot.git
 "/mnt/c/src/warehouse-robot/Simulation/Unity/Warehouse simulation"
 ~~~
 
-Here you can see we have successfully launched the warehouse robot swarm scene in Unity3D version **2018.3.8f1**.
+Here you can see we have successfully launched the warehouse robot swarm scene in Unity3D version **2022.3.62f3**.
 
 ![robot_to_shelves_boxes_view](./imgs/robot_to_shelves_boxes_view.png)
 

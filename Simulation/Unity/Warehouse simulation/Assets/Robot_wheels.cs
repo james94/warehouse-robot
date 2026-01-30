@@ -49,6 +49,14 @@ public class Robot_wheels : MonoBehaviour
 
     void Update()
     {
+        // Disable wheel spinning for humanoids
+        // if (robot != null && robot.humanoidMode)
+        // {
+        //     stop = true;
+        //     forward_rotate = false;
+        //     return;
+        // }
+
         if (robot.RobotState != Robot.RobotStates.PickingUp && !stop && ((!robot.rightSensorCollision && forward_rotate) | !forward_rotate))
         {
             wheel1.Rotate(new Vector3(0, 0, speed1 * Time.deltaTime));

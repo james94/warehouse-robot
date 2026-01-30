@@ -21,19 +21,26 @@ public class Warehouse_box : MonoBehaviour
 
     public void enableGravity()
     {
+        // Make the box dynamic and let physics take over.
         rig.isKinematic = false;
         rig.useGravity = true;
         bc.enabled = true;
 
-        if (bshelf != null)
-        {
-            transform.SetParent(bshelf);
-        }
+        // Do not re-parent to the shelf on gravity enable; leave parent unchanged.
+        // This prevents fighting against intended cart/ramp logic.
+        // If needed, the caller (Robot) will decide parenting explicitly.
+
+        // Ensure actuator reference is cleared so no position "follow" happens accidentally.
+        act = null;
     }
 
     public void unpick()
     {
         picked = false;
+
+        // Clear actuator link to stop following in Update.
+        act = null;
+
         rig.isKinematic = false;
         rig.useGravity = true;
 
@@ -45,7 +52,7 @@ public class Warehouse_box : MonoBehaviour
         if (picked && act != null)
         {
             transform.position = act.transform.position;
-        }        
+        }
     }
 
 }

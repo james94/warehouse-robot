@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// using UnityEngine.AI;
+
 public class Robot : MonoBehaviour
 {
     public int robotID = -1;
@@ -48,6 +50,10 @@ public class Robot : MonoBehaviour
 
     public Collider colliderRobot;
 
+    // public bool humanoidMode = false;
+    // public NavMeshAgent navAgent;
+    // public Animator humanoidAnimator;
+
     void Start()
     {
         //positionB = transform.position;
@@ -62,6 +68,17 @@ public class Robot : MonoBehaviour
 
         Physics.IgnoreLayerCollision(9, 10);
         Physics.IgnoreLayerCollision(10, 10);
+
+        // Humanoid autodetect
+        // navAgent = GetComponent<NavMeshAgent>();
+        // if (navAgent != null)
+        // {
+        //     humanoidMode = true;
+        //     navAgent.speed = robotSpeed;
+        //     navAgent.angularSpeed = rotateSpeed;
+        //     navAgent.acceleration = robotSpeed * 2;
+        //     navAgent.stoppingDistance = 0.1f;
+        // }
     }
 
     public Vector2 get2dvectortransform(Vector3 v3)
@@ -138,6 +155,9 @@ public class Robot : MonoBehaviour
     {
         foreach (Warehouse_box box in boxes)
         {
+            // Detach from robot hierarchy so physics can act freely (important for ramp drop).
+            box.transform.SetParent(null, true);
+
             box.enableGravity();
         }
 
@@ -249,7 +269,7 @@ public class Robot : MonoBehaviour
     {
         if (RobotState == RobotStates.RampGoingDown || RobotState == RobotStates.RampGoingUp)
         {
-            robot_Wheels.stop = true;
+            if (robot_Wheels != null) robot_Wheels.stop = true;
 
             rampRotation = ramp.localRotation.eulerAngles.z;
 
@@ -290,7 +310,7 @@ public class Robot : MonoBehaviour
         }
         else if (RobotState == RobotStates.Unloading)
         {
-            robot_Wheels.stop = true;
+            if (robot_Wheels != null) robot_Wheels.stop = true;
 
             containerFilled = 0;
 
@@ -410,8 +430,7 @@ public class Robot : MonoBehaviour
                         if (!rightSensorCollision)
                         {
                             transform.localPosition = tow;
-
-                            robot_Wheels.goForward(robotSpeed);
+                            if (robot_Wheels != null) robot_Wheels.goForward(robotSpeed);
                         }
                     }
                 }
